@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RNZXITER</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:Arial;
+    color:#fff;
+}
+
+/* HOME */
+#home{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+}
+
+.logo{
+    width:250px;
+    filter: drop-shadow(0 0 25px red);
+}
+
+/* BOTÃO START */
+.btn{
+    margin-top:40px;
+    padding:15px 60px;
+    background:red;
+    border:none;
+    color:white;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    box-shadow:0 0 20px red;
+}
+
+/* PAINEL */
+#panel{
+    position:absolute;
+    top:100px;
+    left:100px;
+    width:320px;
+    background:#0a0a0a;
+    display:none;
+    border:2px solid red;
+    border-radius:10px;
+    box-shadow:0 0 30px red;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    background:#111;
+    cursor:move;
+    border-bottom:1px solid red;
+}
+
+.title{
+    color:red;
+    font-weight:bold;
+}
+
+.close{
+    cursor:pointer;
+    color:red;
+}
+
+/* CONTEÚDO */
+.content{
+    padding:15px;
+}
+
+.option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#111;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:6px;
+}
+
+/* SWITCH */
+.switch{
+    width:40px;
+    height:20px;
+    background:#333;
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+}
+
+.switch::after{
+    content:"";
+    width:16px;
+    height:16px;
+    background:white;
+    position:absolute;
+    top:2px;
+    left:2px;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.switch.active{
+    background:red;
+}
+
+.switch.active::after{
+    left:22px;
+}
+
+/* SLIDER */
+input[type=range]{
+    width:100%;
+    margin-top:10px;
+}
+
+.value{
+    font-size:12px;
+    margin-top:5px;
+    color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home">
+    <img src="rnz.png" class="logo">
+    <button class="btn" onclick="openPanel()">START PANEL</button>
+</div>
+
+<!-- PAINEL -->
+<div id="panel">
+
+    <div class="header" id="drag">
+        <span class="title">Painel RNZXITER</span>
+        <span class="close" onclick="closePanel()">✖</span>
+    </div>
+
+    <div class="content">
+
+        <div class="option">
+            <span>Desbloquear 140hz</span>
+            <div class="switch" onclick="toggle(this)"></div>
+        </div>
+
+        <div class="option">
+            <span>Configurações 2x e 4x</span>
+            <div class="switch" onclick="toggle(this)"></div>
+        </div>
+
+        <div class="option">
+            <span>Rastreador de cabeça (IA)</span>
+            <div class="switch" onclick="toggle(this)"></div>
+        </div>
+
+        <div class="option">
+            <span>Estabilizador de mira</span>
+            <div class="switch" onclick="toggle(this)"></div>
+        </div>
+
+        <div class="option">
+            <span>Suavizar puxada</span>
+            <div class="switch" onclick="toggle(this)"></div>
+        </div>
+
+        <div style="margin-top:15px;">
+            <span style="font-size:12px;">Mouse Tweaker</span>
+            <input type="range" min="0" max="100" value="0" oninput="update(this)">
+            <div class="value">0</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openPanel(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("panel").style.display="block";
+}
+
+function closePanel(){
+    document.getElementById("panel").style.display="none";
+    document.getElementById("home").style.display="flex";
+}
+
+function toggle(el){
+    el.classList.toggle("active");
+}
+
+function update(slider){
+    slider.nextElementSibling.innerText = slider.value;
+}
+
+/* ARRASTAR (FUNCIONA NO PC E CELULAR) */
+let panel = document.getElementById("panel");
+let drag = document.getElementById("drag");
+
+let offsetX=0, offsetY=0, isDown=false;
+
+drag.addEventListener("mousedown", start);
+drag.addEventListener("touchstart", start);
+
+document.addEventListener("mouseup", stop);
+document.addEventListener("touchend", stop);
+
+document.addEventListener("mousemove", move);
+document.addEventListener("touchmove", move);
+
+function start(e){
+    isDown=true;
+    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    offsetX = clientX - panel.offsetLeft;
+    offsetY = clientY - panel.offsetTop;
+}
+
+function stop(){
+    isDown=false;
+}
+
+function move(e){
+    if(!isDown) return;
+
+    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    panel.style.left = (clientX - offsetX) + "px";
+    panel.style.top = (clientY - offsetY) + "px";
+}
+
+</script>
+
+</body>
+</html>
